@@ -2,6 +2,59 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
+function IntroLoader() {
+  const [visible, setVisible] = React.useState(true);
+  const [exiting, setExiting] = React.useState(false);
+
+  React.useEffect(() => {
+    const startedAt = performance.now();
+    let exitTimer;
+    let removeTimer;
+    let fallbackTimer;
+
+    const dismissAfterMinimum = () => {
+      window.clearTimeout(fallbackTimer);
+      const remaining = Math.max(0, 2400 - (performance.now() - startedAt));
+      exitTimer = window.setTimeout(() => {
+        setExiting(true);
+        removeTimer = window.setTimeout(() => {
+          setVisible(false);
+          document.body.classList.remove('has-intro-loader');
+        }, 700);
+      }, remaining);
+    };
+
+    document.body.classList.add('has-intro-loader');
+    if (document.readyState === 'complete') dismissAfterMinimum();
+    else {
+      window.addEventListener('load', dismissAfterMinimum, { once: true });
+      fallbackTimer = window.setTimeout(() => {
+        window.removeEventListener('load', dismissAfterMinimum);
+        dismissAfterMinimum();
+      }, 8000);
+    }
+
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('load', dismissAfterMinimum);
+      document.body.classList.remove('has-intro-loader');
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  return <div className={`intro-loader${exiting ? ' is-exiting' : ''}`} role="status">
+    <span className="visually-hidden">Loading Archex</span>
+    <div className="loader-lockup" aria-hidden="true">
+      <img className="loader-mark" src="/archex-mark.svg" alt="" />
+      <div className="loader-wordmark">ARCHEX<span>.</span></div>
+      <div className="loader-track"><span /></div>
+    </div>
+  </div>;
+}
+
 function Header() {
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -152,6 +205,7 @@ function Practice({ id, name, title, description, bullets, href, image, tone }) 
 
 function App() {
   return <>
+    <IntroLoader />
     <a className="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">
