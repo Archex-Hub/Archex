@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { NightHero } from './Hero3D.jsx';
 import './styles.css';
 
 function IntroLoader() {
@@ -78,22 +79,6 @@ function Header() {
       <a href="#craft">Craft</a>
     </nav>
   </header>;
-}
-
-function NightHero() {
-  return <section className="hero night-hero" aria-labelledby="hero-title">
-    <img className="scene-image" src="/images/archex-night-close.webp" alt="A quiet sea at night reflecting the lights of a close waterfront skyline beneath a starry sky." fetchPriority="high" />
-    <div className="hero-shade" aria-hidden="true" />
-    <p className="hero-kicker">AN ECOSYSTEM of TECHNOLOGY & CREATIVITY</p>
-    <div className="hero-word-wrap">
-      <h1 className="hero-word" id="hero-title">ARCHEX</h1>
-    </div>
-    <div className="hero-actions" aria-label="Explore the Archex practices">
-      <a href="https://studio.archexweb.in/" target="_blank" rel="noreferrer">Studio</a>
-      <a href="https://craft.archexweb.in/" target="_blank" rel="noreferrer">Craft</a>
-    </div>
-    <a className="hero-scroll" href="#showcase">Scroll to explore <span aria-hidden="true">↓</span></a>
-  </section>;
 }
 
 const marqueeCards = [
@@ -184,20 +169,29 @@ function PracticeSlideshow() {
   </section>;
 }
 
-function Practice({ id, name, title, description, bullets, href, image, tone }) {
+function Practice({ id, index, discipline, name, title, emphasis, description, bullets, href, image, tone }) {
   return <section className={`practice practice-${tone}`} id={id} aria-labelledby={`${id}-title`}>
+    <div className="practice-header">
+      <span className="practice-index">{index} / {name.toUpperCase()}</span>
+      <span className="practice-discipline">{discipline}</span>
+    </div>
     <div className="practice-layout">
       <div className="practice-copy">
-        <h2 id={`${id}-title`}>{title}</h2>
+        <h2 id={`${id}-title`}>{title} <em>{emphasis}</em>.</h2>
         <p className="description">{description}</p>
-        <ul className="practice-services">
-          {bullets.map((item) => <li key={item}>{item}</li>)}
-        </ul>
+        <ol className="practice-services">
+          {bullets.map((item, i) => <li key={item}>
+            <span className="service-num">0{i + 1}</span>
+            <span>{item}</span>
+          </li>)}
+        </ol>
         <a className="text-link" href={href} target="_blank" rel="noreferrer">Explore {name} <span aria-hidden="true">↗</span></a>
       </div>
       <a className="practice-image-link" href={href} target="_blank" rel="noreferrer" aria-label={`Explore Archex ${name}`}>
         <img className="practice-image" src={image} alt="" loading="lazy" decoding="async" />
-        <span className="image-caption">ARCHEX / {name.toUpperCase()}</span>
+        <span className="practice-image-shade" aria-hidden="true" />
+        <span className="image-caption">ARCHEX / {name.toUpperCase()} — {index}</span>
+        <span className="practice-image-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
   </section>;
@@ -212,17 +206,50 @@ function App() {
       <NightHero />
       <PracticeSlideshow />
 
-      <Practice id="studio" name="Studio" title="The art of seeing." description="Brand strategy, visual identity, and UI/UX that make businesses easier to recognise, understand, and use." bullets={["Brand strategy & positioning", "Visual identity & design systems", "UI/UX for websites and apps"]} href="https://studio.archexweb.in/" image="/images/studio-direction.webp" tone="studio" />
-      <Practice id="craft" name="Craft" title="The art of making." description="Websites, apps, custom software, AI automation, and e-commerce built directly with the engineers." bullets={["Websites & web applications", "Custom software & business systems", "AI automation, mobile apps & e-commerce"]} href="https://craft.archexweb.in/" image="/images/craft-direction.webp" tone="craft" />
+      <Practice
+        id="studio"
+        index="01"
+        discipline="IDENTITY & DIRECTION"
+        name="Studio"
+        title="The art of"
+        emphasis="seeing"
+        description="Brand strategy, visual identity, and UI/UX that make businesses easier to recognise, understand, and use."
+        bullets={["Brand strategy & positioning", "Visual identity & design systems", "UI/UX for websites and apps"]}
+        href="https://studio.archexweb.in/"
+        image="/images/studio-direction.webp"
+        tone="studio"
+      />
+      <Practice
+        id="craft"
+        index="02"
+        discipline="SYSTEMS & ENGINEERING"
+        name="Craft"
+        title="The art of"
+        emphasis="making"
+        description="Websites, apps, custom software, AI automation, and e-commerce built directly with the engineers."
+        bullets={["Websites & web applications", "Custom software & business systems", "AI automation, mobile apps & e-commerce"]}
+        href="https://craft.archexweb.in/"
+        image="/images/craft-direction.webp"
+        tone="craft"
+      />
       <section className="closing" id="closing" aria-labelledby="closing-title">
+        <div className="closing-header">
+          <span className="closing-kicker">INQUIRIES</span>
+          <span className="closing-availability">Open for select partnerships</span>
+        </div>
         <div className="closing-layout">
           <div className="closing-headline">
-            <h2 id="closing-title">Your next idea deserves<br />to become something real.</h2>
+            <h2 id="closing-title">Your next idea deserves<br />to become <em>something real</em>.</h2>
           </div>
           <div className="closing-details">
+            <p className="closing-note">Whether you need brand clarity from Studio or production engineering from Craft, we work as one house.</p>
             <div className="closing-actions">
               <a className="closing-action" href="mailto:hello@archexweb.in?subject=Project%20enquiry">Start a conversation <span aria-hidden="true">↗</span></a>
               <a className="closing-action closing-action-craft" href="https://craft.archexweb.in/contact" target="_blank" rel="noreferrer">Contact Craft <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="closing-meta">
+              <span>DIRECT</span>
+              <a href="mailto:hello@archexweb.in">hello@archexweb.in</a>
             </div>
           </div>
         </div>
